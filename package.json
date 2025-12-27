@@ -1,0 +1,21 @@
+{
+    "name": "staytuned-labs-intern",
+    "version": "1.0.0",
+    "description": "Internship repository for StaytunedLABS projects.",
+    "main": "src/hello-intern.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "start": "node src/hello-intern.js"
+    },
+    "keywords": [
+        "internship",
+        "staytunedlabs",
+        "nodejs",
+        "javascript"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "prompt-sync": "^4.2.0"
+    }
+}
