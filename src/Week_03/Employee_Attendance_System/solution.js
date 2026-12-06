@@ -25,25 +25,15 @@ function calculateWorkHours(attendanceData) {
 
     // --- 2. Time Parsing Helper ---
     function parseTime(timeStr) {
-      if (!timeStr || typeof timeStr !== "string")
-        throw new Error(`Invalid time format: ${timeStr}`);
-      const parts = timeStr.split(":");
-      if (parts.length !== 2)
-        throw new Error(`Invalid time format: ${timeStr}`);
-      const hours = parseInt(parts[0], 10);
-      const minutes = parseInt(parts[1], 10);
+      const parts = typeof timeStr === "string"
+        ? /^([01][0-9]|2[0-3]):([0-5][0-9])$/.exec(timeStr)
+        : null;
 
-      if (
-        isNaN(hours) ||
-        isNaN(minutes) ||
-        hours < 0 ||
-        hours > 23 ||
-        minutes < 0 ||
-        minutes > 59
-      ) {
-        throw new Error(`Invalid time value: ${timeStr}`);
+      if (!parts || parts[0] !== timeStr) {
+        throw new Error(`Invalid time format: ${timeStr}`);
       }
-      return hours * 60 + minutes;
+
+      return Number(parts[1]) * 60 + Number(parts[2]);
     }
 
     const checkInMinutes = parseTime(attendanceData.checkIn);
@@ -61,11 +51,11 @@ function calculateWorkHours(attendanceData) {
       attendanceData.breaksEnd.trim() !== "";
 
     if (hasBreakStart) {
+      const startMins = parseTime(attendanceData.breaksStart);
       if (!hasBreakEnd) {
         breakDuration += 30;
         result.note += "Default break applied (30m). ";
       } else {
-        const startMins = parseTime(attendanceData.breaksStart);
         const endMins = parseTime(attendanceData.breaksEnd);
         let duration = endMins - startMins;
         if (duration < 0)
@@ -103,14 +93,14 @@ function calculateWorkHours(attendanceData) {
     console.error("Error processing attendance:", error.message);
   } finally {
     // --- Finally Block ---
-    if (!result.note) result.note = "Processed successfully.";
-    console.log("Attendance processed successfully (Log message).");
+    if (!result.note) result.note = result.errorMessage || "Processed successfully.";
+    console.log(`Attendance processing finished with status: ${result.status}.`);
 
     console.log("--- ATTENDANCE SUMMARY ---");
     console.log(result);
     console.log("--------------------------");
-    return result; // returning for test validation if needed
   }
+  return result;
 }
 
 // --- TEST RUNNER ---
@@ -161,5 +151,8 @@ function runTests() {
   });
 }
 
-// Execute Tests
-runTests();
+if (require.main === module) {
+  runTests();
+}
+
+module.exports = { calculateWorkHours };

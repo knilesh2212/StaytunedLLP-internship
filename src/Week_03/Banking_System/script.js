@@ -1,5 +1,17 @@
 // Banking System - Transaction & Balance Validator
 
+function parseAmount(value) {
+  if (typeof value === "string") {
+    const text = value.trim();
+    if (!/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[+-]?[0-9]+)?$/i.test(text)) {
+      return NaN;
+    }
+    return Number(text);
+  }
+
+  return typeof value === "number" ? value : NaN;
+}
+
 function processBankAccount(accountData) {
   // Audit log container
   const auditLog = [];
@@ -20,13 +32,9 @@ function processBankAccount(accountData) {
 
   try {
     // --- 1. Validate & Convert Initial Balance ---
-    let balance = accountData?.initialBalance;
+    const balance = parseAmount(accountData?.initialBalance);
 
-    if (typeof balance === "string") {
-      balance = parseFloat(balance);
-    }
-
-    if (typeof balance !== "number" || isNaN(balance)) {
+    if (!Number.isFinite(balance)) {
       throw new Error(
         `Invalid initial balance: ${accountData?.initialBalance}`
       );
@@ -43,18 +51,13 @@ function processBankAccount(accountData) {
     }
 
     for (const tx of transactions) {
-      let reason = null;
-      let amount = tx?.amount;
+      const amount = parseAmount(tx?.amount);
       const type = tx?.type;
 
       try {
-        if (typeof amount === "string") {
-          amount = parseFloat(amount);
-        }
-
         // --- Validation Rules ---
 
-        if (typeof amount !== "number" || isNaN(amount)) {
+        if (!Number.isFinite(amount)) {
           throw new Error("Transaction amount is invalid");
         }
 
@@ -62,7 +65,7 @@ function processBankAccount(accountData) {
           throw new Error("Transaction amount must be positive");
         }
 
-        if (!type) {
+        if (typeof type !== "string" || type === "") {
           throw new Error("Transaction type is missing");
         }
 
@@ -76,7 +79,11 @@ function processBankAccount(accountData) {
         }
 
         if (normalizedType === "deposit") {
-          result.finalBalance += amount;
+          const nextBalance = result.finalBalance + amount;
+          if (!Number.isFinite(nextBalance)) {
+            throw new Error("Deposit would exceed the supported balance range");
+          }
+          result.finalBalance = nextBalance;
         } else if (normalizedType === "withdraw") {
           result.finalBalance -= amount;
         }
@@ -107,6 +114,7 @@ function processBankAccount(accountData) {
     console.log("Audit Log:", auditLog);
     console.log("--------------------");
   }
+  return result;
 }
 
 // --- TEST RUNNER ---
@@ -149,4 +157,8 @@ function runTests() {
   });
 }
 
-runTests();
+if (require.main === module) {
+  runTests();
+}
+
+module.exports = { processBankAccount };

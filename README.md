@@ -1,61 +1,40 @@
-# 📆 Internship Summary
+# StaytunedLLP Internship
 
-## **Week 1 — Setup & JavaScript Basics**
+A week-by-week record of what I learned and practiced during my four-week internship at StaytunedLLP.
 
-Focused on building the foundation for development and familiarizing myself with tools.
+## Week 1 — Setup and JavaScript Basics
 
-### **Highlights**
-- Set up GitHub, GitHub Education, and learned repository workflow (create, clone, push)
-- Practiced Markdown for documentation
-- Learned JavaScript basics: introduction, data types, fundamentals, and simple scripts
-- Explored productivity concepts: Pareto Principle & Parkinson’s Law
-- **Files:** [Week_01](https://github.com/StaytunedLAB/nilesh-kamejaliya-2304030100605/tree/main/src/Week_01)
+- Set up GitHub and practiced cloning repositories, committing changes, and pushing updates.
+- Used Markdown to write documentation.
+- Practiced JavaScript fundamentals, including objects, arrays, strings, dates, maps, and sets.
+- Explored the Pareto Principle and Parkinson’s Law.
 
----
+[Browse Week 1 files](src/Week_01/)
 
-## **Week 2 — Advanced JavaScript, Git Workflow & AI Tools**
+## Week 2 — Advanced JavaScript and Git Workflows
 
-Deepened JavaScript knowledge, worked with Git more effectively, and explored modern tools.
+- Practiced recursion, rest and spread syntax, scheduling, prototypes, classes, and inheritance.
+- Worked through GitHub training and learned about merge conflicts.
+- Explored progressive web apps, design systems, AI-assisted coding, and data tools such as Danfo.js, Tableau, and Power BI.
 
-### **Highlights**
-- Learned advanced JavaScript functions, prototypes, inheritance, classes, and basic error handling
-- Studied Git merge conflicts and completed GitHub Training projects
-- Explored PWAs, design systems, AI-assisted coding, and JavaScript community practices
-- Introduction to data science tools: Danfo.js, Tableau, Power BI
-- **Files:** [Week_02](https://github.com/StaytunedLAB/nilesh-kamejaliya-2304030100605/tree/main/src/Week_02)
+[Browse Week 2 files](src/Week_02/)
 
----
+## Week 3 — JavaScript Problem Solving
 
-## **Week 3 — Advanced JavaScript & Real-World Problem Solving**
+- Practiced input validation and error handling with banking and employee attendance assignments.
+- Wrote small exercises for BMI calculation, Fibonacci sequences, grades, leap years, and palindromes.
+- Used sample data to check how the programs handle valid, missing, and incorrect inputs.
 
-Focused on applying JavaScript concepts to real-world scenarios with an emphasis on reliability, logic, and clean code.
+[Browse Week 3 files](src/Week_03/)
 
-### **Highlights**
-- Built a **Banking Transaction & Balance Validator** using defensive programming with `try/catch/finally`
-- Developed an **Employee Attendance Processing System** to calculate working hours, overtime, and handle invalid or missing data safely
-- Practiced advanced error handling, input validation, and real-world logic implementation
-- Strengthened understanding of OOP concepts, modular functions, and safe data processing
-- Implemented multiple logic-based JavaScript programs:
-  - BMI Calculator
-  - Fibonacci Series Generator
-  - Grade Calculator
-  - Leap Year Checker
-  - Palindrome Checker
-- Focused on writing clean, readable, and crash-proof code that handles incorrect input gracefully
-- **Files:** [Week_03](https://github.com/StaytunedLAB/nilesh-kamejaliya-2304030100605/tree/main/src/Week_03)
+## Week 4 — Automation and Cloud Fundamentals
 
----
+- Practiced GitHub issue automation using JavaScript, the GitHub REST API, and GitHub CLI.
+- Explored Google Labs tools, including Jules.
+- Studied Firebase fundamentals and how its services fit into app development.
 
-## **Week 4 — Automation, Cloud Fundamentals & Developer Productivity**
+[Browse Week 4 files](src/Week_04/)
 
-Focused on improving workflow efficiency through automation and learning modern cloud and tooling concepts.
+## Local Checks
 
-### **Highlights**
-- Explored Google Labs and emerging tools such as Jules
-- Practiced GitHub automation by creating and updating issues using:
-  - GitHub REST API
-  - JavaScript
-  - GitHub CLI
-- Worked on personal automation tasks to strengthen workflow management and productivity
-- Studied Firebase fundamentals, including its purpose, core services, and role in modern applications
-- **Files:** [Week_04](https://github.com/StaytunedLAB/nilesh-kamejaliya-2304030100605/tree/main/src/Week_04)
+Run `npm start` for the welcome script or `npm test` on Node.js 20 or later to run the Week 3 checks. See the [documentation index](docs/index.md) for setup and onboarding notes.
